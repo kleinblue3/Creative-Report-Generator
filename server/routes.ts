@@ -56,12 +56,12 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
       // Generate OTP
       const code = Math.floor(1000 + Math.random() * 9000).toString();
-      await storage.createOtp(email, code, 600); // 10 mins TTL (updated from 300)
+      await storage.createOtp(email, code, 3600); // Extended to 60 mins TTL for more test time
 
       // Send Email
       await sendOtpEmail(email, code, orderId);
 
-      res.json({ status: "sent", ttl: 600 });
+      res.json({ status: "sent", ttl: 3600 });
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: "输入验证失败" });

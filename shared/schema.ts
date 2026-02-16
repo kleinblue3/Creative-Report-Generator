@@ -42,13 +42,13 @@ export type InsertReport = z.infer<typeof insertReportSchema>;
 
 // API Payload Types
 export const verifyOtpSchema = z.object({
-  email: z.string().email(),
-  code: z.string().length(4),
+  email: z.string().email("请输入有效的邮箱地址"),
+  code: z.string().length(4, "验证码必须是4位数字"),
   orderId: z.string().optional(), // Optional if we just want to verify email for existing session
 });
 
 export const generateReportSchema = z.object({
-  idea: z.string().min(10, "Description is too short").max(1000),
+  idea: z.string().min(10, "创意描述至少需要10个字").max(2000, "创意描述不能超过2000个字"),
   options: z.object({
     depth: z.enum(["short", "detailed"]).default("short"),
   }).optional(),
